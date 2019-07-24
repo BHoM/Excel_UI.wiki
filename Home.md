@@ -1,3 +1,5 @@
 Welcome to the Excel_Toolkit wiki!
 
-https://github.com/BHoM/documentation/wiki
+- [Getting started](../Getting-started)
+
+- [The main BHoM wiki] https://github.com/BHoM/documentation/wiki
