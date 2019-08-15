@@ -1,9 +1,9 @@
-# Using BHoM Methods
-
-
-## Enabling the BHoM
+# Enabling the BHoM
 
 ![Enable BHoM](img/enable.gif)
+
+
+# Using BHoM Methods
 
 ## Using the BHoM Ribbon Interface
 
