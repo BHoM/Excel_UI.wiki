@@ -1,5 +1,14 @@
 # Using BHoM Methods
 
+
+## Enabling the BHoM
+
+![Enable BHoM](img/enable.gif)
+
+## Using the BHoM Ribbon Interface
+
+![Using BHoM](img/menu.gif)
+
 ## Global search
 
 ![Global Search](img/globalsearch.gif)
