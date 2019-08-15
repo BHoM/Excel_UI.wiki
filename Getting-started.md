@@ -17,7 +17,19 @@ Like the plugins for Grasshopper and Dynamo, the Excel BHoM supports searching f
 
 ## Optional parameters
 
-Optional parameters can be left empty and will take on their default value. An optional parameter is signified by its name appearing in `[square brackets]`. If all optional parameters you wish to leave as the default are at the end of the function, you can simply close the function's parentheses after the last parameter you are giving a value for. If you wish to leave an optional parameter but define a successive one you must include a comma, but shouldn't place anything between that and the following comma.
+![](img/optional-1.png)
+
+Optional parameters can be left empty and will take on their default value. An optional parameter is signified by its name appearing in `[square brackets]`.
+
+![](img/optional-2.png)
+
+If all optional parameters you wish to leave as the default are at the end of the function, you can simply close the function's parentheses after the last parameter you are giving a value for.
+
+![](img/optional-3.png)
+
+If you wish to leave an optional parameter but define a successive one you must include a comma, but shouldn't place anything between that and the following comma.
+
+![](img/optional-4.png)
 
 ## Object references
 
