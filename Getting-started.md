@@ -2,6 +2,8 @@
 
 ## Global search
 
+![Global Search](img/globalsearch.gif)
+
 Like the plugins for Grasshopper and Dynamo, the Excel BHoM supports searching for methods with `Ctrl`+`Shift`+`b`. This will translate to the Excel Function that corresponds to the selected method. Methods with no parameters are automatically created and run, methods with parameters are started for you and drop you in edit mode after the opening parenthesis.
 
 ## Optional parameters
