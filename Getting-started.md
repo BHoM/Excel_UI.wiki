@@ -19,7 +19,7 @@ Like the plugins for Grasshopper and Dynamo, the Excel BHoM supports searching f
 
 ![](img/optional-1.png)
 
-Optional parameters can be left empty and will take on their default value. An optional parameter is signified by its name appearing in `[square brackets]`.
+Optional parameters can be left empty and will take on their default value. An optional parameter is signified by its name appearing in `[square brackets]`. Their default value is indicated in the description, also in square brackets (see below)
 
 ![](img/optional-2.png)
 
@@ -61,3 +61,4 @@ Couple this with `GetProperty` in order to tabulate information about a list of 
 
 ## Create Custom
 
+`CreateCustom` works like `CreateDictionary` in that takes a list of keys and a list of values to assign to those keys but is based on the BHoM type that is being used. Properties that exist in the object are set, properties that don't are added to the object's `CustomData` dictionary.
