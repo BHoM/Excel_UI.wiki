@@ -1,6 +1,7 @@
 # Enabling the BHoM
 
-![Enable BHoM](img/enable.gif)
+![Enable BHoM](img/enable.gif)  
+<sup>**NOTE:** loading time has been cut from the above animation</sup>
 
 
 # Using BHoM Methods
