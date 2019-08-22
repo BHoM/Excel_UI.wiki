@@ -5,6 +5,7 @@
     2. [Ribbon](#ribbon)
        1. [Check it appears on start-up/load](#check-it-appears-on-start-upload)
        2. [Enable the BHoM](#enable-the-bhom)
+       3. [Check the Components](#check-the-components)
 2. 
 
 # UI 
@@ -64,3 +65,22 @@ First [enable the BHoM](#enable-the-bhom) before attempting these checks
 4. The ribbon should now be populated with BHoM categories and components like this: 
 
 ![](img/ribbon-layout-loaded.png)
+
+### Check the components
+
+The components should be as follows (In no particular order):
+
+| Adapter                      | Engine                       | oM                           |
+| ---------------------------- | ---------------------------- | ---------------------------- | 
+| Delete (button)              | Compute (menu)               | Create Date (menu)           |
+| Pull (button)                | Convert (menu)               | Create Custom (menu)         |
+| Push (button)                | Modify (menu)                | CreateDictionary (button)    |
+| Execute (button)             | Query (menu)                 | Create Enum (menu)           |
+| Move (button)                | ---                          | Create Object (menu)         |
+| Update Property (button)     | Explode (button)             | Create Type (menu)           |
+| ---                          | GetInfo (button)             |                              |
+| Create Adapter (menu)        | GetProperty (button)         |                              |
+| Create Request (menu)        | SetProperty (button)         |                              |
+|                              | ---                          |                              |
+|                              | FromJson (button)            |                              |
+|                              | ToJson (button)              |                              |
