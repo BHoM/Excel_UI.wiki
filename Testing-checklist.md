@@ -3,11 +3,15 @@
        1. [Mouse control](#mouse-control)
        2. [Keyboard control](#keyboard-control)
     2. [Ribbon](#ribbon)
+       1. [Check it appears on start-up/load](#check-it-appears-on-start-upload)
+       2. [Enable the BHoM](#enable-the-bhom)
 2. 
 
 # UI 
 
 ## Global Search
+
+First [enable the BHoM](#enable-the-bhom) before attempting these checks
 
 ### Mouse control
 
@@ -43,3 +47,20 @@
 4. search window should disappear
 
 ## Ribbon
+
+### Check it appears on start-up/load
+
+1. Start Excel
+2. Check there is a tab in the ribbon called "BHoM". ![](img/ribbon-tab.png)
+3. Check that it is populated with an Enable BHoM button and help buttons
+
+![](img/ribbon-layout-unloaded.png)
+
+### Enable the BHoM
+
+1. Navigate to BHoM ribbon tab ![](img/ribbon-tab.png)
+2. Click "Enable BHoM"
+3. Wait — Excel will hang until the BHoM is loaded, this should take around 30 seconds but possibly a little longer
+4. The ribbon should now be populated with BHoM categories and components like this: 
+
+![](img/ribbon-layout-loaded.png)
