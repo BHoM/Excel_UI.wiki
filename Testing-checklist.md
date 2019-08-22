@@ -6,7 +6,6 @@
        1. [Check it appears on start-up/load](#check-it-appears-on-start-upload)
        2. [Enable the BHoM](#enable-the-bhom)
        3. [Check the Components](#check-the-components)
-2. 
 
 # UI 
 
@@ -18,34 +17,34 @@ First [enable the BHoM](#enable-the-bhom) before attempting these checks
 
 #### Selection
 
-1. press `Ctrl`+`Shift`+`b`
-2. search for a method
-3. select with one with the mouse
-4. check that corresponding excel formula is placed in the selected cell
+1. Press `Ctrl`+`Shift`+`b`
+2. Search for a method
+3. Select with one with the mouse
+4. Check that corresponding excel formula is placed in the selected cell
 
 #### Dismissal
 
-1. press `Ctrl`+`Shift`+`b`
-2. (optionally) search for a method
-3. click elsewhere on the screen
-4. search window should disappear
+1. Press `Ctrl`+`Shift`+`b`
+2. (optionally) Search for a method
+3. Click elsewhere on the screen
+4. Search window should disappear
 
 ### Keyboard control
 
 #### Selection
 
-1. press `Ctrl`+`Shift`+`b`
-2. search for a method
-3. move down and up in the menu with arrow keys
-4. press enter
-5. check that corresponding excel formula is placed in the selected cell
+1. Press `Ctrl`+`Shift`+`b`
+2. Search for a method
+3. Move down and up in the menu with arrow keys
+4. Press enter
+5. Check that corresponding excel formula is placed in the selected cell
 
 #### Dismissal
 
-1. press `Ctrl`+`Shift`+`b`
-2. (optionally) search for a method
-3. press `Esc`
-4. search window should disappear
+1. Press `Ctrl`+`Shift`+`b`
+2. (optionally) Search for a method
+3. Press `Esc`
+4. Search window should disappear
 
 ## Ribbon
 
