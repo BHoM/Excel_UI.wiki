@@ -84,3 +84,6 @@ The components should be as follows (In no particular order):
 |                              | ---                          |                              |
 |                              | FromJson (button)            |                              |
 |                              | ToJson (button)              |                              |
+
+- Check that all menus are populated by clicking on them and click some of their items to check they insert a formula into the selected cell.
+- Check that the buttons insert their respective formulae too.
