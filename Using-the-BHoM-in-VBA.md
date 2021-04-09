@@ -70,3 +70,36 @@ For rowIndex = firstRow To lastRow
 
 Next
 ``` 
+
+## Calling a method
+
+You can call a BHoM method by following this procedure:
+- Create all the inputs you need to provide to that method and add them to a `Collection`
+- Create an instance of `Excel_UI.Server` if you don't already have one
+- Call its `CallMethod` method by providing the method name (Full namespace and method name) and the `Collection` created above
+
+Here's an example:
+
+```vba
+Dim bhom As New Excel_UI.Server
+
+Dim vector As New Excel_UI.Object
+Call vector.SetType("BH.oM.Geometry.Vector")
+Call vector.SetProperty("X", 3)
+Call vector.SetProperty("Y", 4)
+
+Dim parameters As New Excel_UI.Collection
+Call parameters.Add(vector)
+
+Dim result As Variant
+result = bhom.CallMethod("BH.Engine.Geometry.Query.Length", parameters)
+
+```
+
+## Creating an Adapter
+
+TODO
+
+## Push and Pull with an Adapter
+
+TODO
