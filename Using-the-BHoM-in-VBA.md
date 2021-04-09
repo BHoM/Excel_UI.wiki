@@ -23,6 +23,8 @@ All BHoM objects are created through the same process:
 - Set its type by calling its `SetType(typeName)` and giving it the full name of the type you wish to create (i.e. namespace + name)
 - Set each of its properties by calling its `SetProperty(key, value)` method and giving it the name and value of that property.
 
+If you don't set a property, it will just keep its default value.
+
 Here's an example of creating a `Point` this way:
 
 ```vba
@@ -34,3 +36,30 @@ Call point.SetProperty("Z", Range("D2").Value)
 ``` 
 
 You might be wondering why we don't just create a `Point` object instead of an `Excel_UI.Object` with its type set to `BH.oM.Geometry.Point`. The main reason is because the BHoM can only be exposed to VBA via COM and COM has a much more restrictive type support than C#. For example generics are not supported (e.g. `List<T>`). 
+
+## Creating a collection
+
+Creating a collection (i.e. a list of objects) is a fairly similar process to the creation of an object:
+- Create a new `Excel_UI.Collection`
+- For each object you want to add to the collection
+   - Create the object following [the procedure above](https://github.com/BHoM/Excel_Toolkit/wiki/Using-the-BHoM-in-VBA#creating-a-bhom-object) 
+   - Add it to the collection calling the collection's `Add(item)` and passing it the new object
+
+Here's an example on how to create a collection of `Points`:
+
+```vba
+Dim data As New Excel_UI.Collection
+
+Dim rowIndex As Integer
+For rowIndex = firstRow To lastRow
+
+    Dim point As New Excel_UI.Object
+    Call point.SetType("BH.oM.Geometry.Point")
+    Call point.SetProperty("X", Cells(rowIndex, colIndex).Value)
+    Call point.SetProperty("Y", Cells(rowIndex, colIndex+1).Value)
+    Call point.SetProperty("Z", Cells(rowIndex, colIndex+2).Value)
+
+    Call data.Add(point)
+
+Next
+``` 
