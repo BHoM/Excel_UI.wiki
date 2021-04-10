@@ -98,8 +98,68 @@ result = bhom.CallMethod("BH.Engine.Geometry.Query.Length", parameters)
 
 ## Creating an Adapter
 
-TODO
+Creating an adapter works in a similar way to calling a method:
+- Create all the inputs you need to provide to the constructor of that adapter and add them to a `Collection`
+- Create an instance of `Excel_UI.Server` if you don't already have one
+- Call its `CreateAdapter` method by providing the adapter name (Full namespace and adapter name) and the `Collection` created above
 
-## Push and Pull with an Adapter
+Let's say we want to create a FileAdapter. Its component's interface in Grasshopper looks like this:
 
-TODO
+![image](https://user-images.githubusercontent.com/16853390/114254338-49d02080-99e1-11eb-80f9-6d02018364e1.png)
+
+So the code to create it in VBA will look something like this:
+
+```vba
+Dim bhom As New Excel_UI.Server
+    
+Dim adapterParams As New Excel_UI.Collection
+adapterParams.Add(fileName)
+    
+Dim adapter As Excel_UI.adapter
+Set adapter = bhom.CreateAdapter("BH.Adapter.File.FileAdapter", adapterParams)
+```
+
+## Push data with an Adapter
+
+#### Basic push
+Let's start with a simple Push without any configuration. The procedure is then fairly simple:
+- Create the objects you want to push and add them to a `Collection`
+- Create the adapter as it was done in the last section
+- Push the objects calling the `Push` method of the adapter
+
+Here's an example using the `FileAdapter` created above:
+
+```vba
+Dim dataset As New Excel_UI.Object
+Set dataset = ReadDataset()  'Dataset created in a separate function
+
+Dim objects As New Excel_UI.Collection
+Call objects.Add(dataset)
+    
+Dim adapter As Excel_UI.adapter
+Set adapter = CreateAdapter(fileName)  'Adapter created in a separate function
+Call adapter.Push(objects)
+```
+
+#### With push type and push config
+
+If you need more control over the way your data is pushed, you can use the optional parameters for `PushType` and `actionConfig`. `PushType`is an enum. Its possible values will be provided by intellisense when you write the call to the `Push` method so don't worry about it too much for now 😄. If you need more informations about the adapter actions in general, you can check [this part of the wiki](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
+
+Here's the same example as above but with `PushType` and `actionConfig` provided as inputs:
+
+```vba
+Dim dataset As New Excel_UI.Object
+Set dataset = ReadDataset()  'Dataset created in a separate function
+
+Dim objects As New Excel_UI.Collection
+Call objects.Add(dataset)
+    
+Dim pushConfig As New Excel_UI.Object
+Call pushConfig.SetType("BH.oM.Adapters.File.PushConfig")
+Call pushConfig.SetProperty("UseDatasetSerialization", True)
+Call pushConfig.SetProperty("BeautifyJson", False)
+    
+Dim adapter As Excel_UI.adapter
+Set adapter = CreateAdapter(fileName)  'Adapter created in a separate function
+Call adapter.Push(objects, "", PushType_AdapterDefault, pushConfig)
+```
