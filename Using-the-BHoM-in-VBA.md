@@ -71,6 +71,22 @@ For rowIndex = firstRow To lastRow
 Next
 ``` 
 
+## Getting a BHoM object from a cell
+
+If a spreadsheet already contains BHoM objects, you can access those objects using the `GetObject` method from the BHoM server. 
+
+Here's an example for both collecting an `Object` and a `Collection`:
+
+```vba
+Dim bhom As New Excel_UI.Server
+    
+Dim obj As Excel_UI.Object
+Set obj = bhom.GetObject(Range("D1").Value)
+    
+Dim col As Excel_UI.Collection
+Set col = bhom.GetObject(Range("D4").Value)
+```
+
 ## Calling a method
 
 You can call a BHoM method by following this procedure:
