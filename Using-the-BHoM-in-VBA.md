@@ -141,7 +141,7 @@ Set adapter = CreateAdapter(fileName)  'Adapter created in a separate function
 Call adapter.Push(objects)
 ```
 
-#### With push type and push config
+#### Push with push type and push config
 
 If you need more control over the way your data is pushed, you can use the optional parameters for `PushType` and `actionConfig`. `PushType`is an enum. Its possible values will be provided by intellisense when you write the call to the `Push` method so don't worry about it too much for now 😄. If you need more informations about the adapter actions in general, you can check [this part of the wiki](https://github.com/BHoM/documentation/wiki/Adapter-Actions).
 
@@ -162,4 +162,40 @@ Call pushConfig.SetProperty("BeautifyJson", False)
 Dim adapter As Excel_UI.adapter
 Set adapter = CreateAdapter(fileName)  'Adapter created in a separate function
 Call adapter.Push(objects, "", PushType_AdapterDefault, pushConfig)
+```
+
+## Pull
+
+#### Basic pull
+
+The pull is very similar to a push int the way it operates:
+- Create the adapter 
+- Pull the objects calling the `Pull` method of the adapter and store them in a `Collection`
+
+Here's an example for the file adapter used above:
+
+```vba
+Dim adapter As Excel_UI.adapter
+Set adapter = CreateAdapter(fileName)  'Adapter created in a separate function
+
+Dim result As Excel_UI.Collection
+Set result = adapter.Pull()
+```
+
+#### Pull with a request and/or a pull config
+
+Similarly to the `Push`, you can provide optional inputs to the `Pull` method to better control the way the `Pull` is done.
+
+Here's an example using the SQL adapter with a request to collect data from a specific table:
+
+```vba
+Dim adapter As Excel_UI.adapter
+Set adapter = CreateAdapter() 'Adapter created in a separate function
+
+Dim request As New Excel_UI.Object
+Call request.SetType("BH.oM.Adapters.SQL.TableRequest")
+Call request.SetProperty("Table", tableName)
+
+Dim result As Excel_UI.Collection
+Set result = adapter.Pull(request)
 ```
