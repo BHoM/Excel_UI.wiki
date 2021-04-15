@@ -71,6 +71,37 @@ For rowIndex = firstRow To lastRow
 Next
 ``` 
 
+## Creating an Enum
+
+The same process applies to creating an enum:
+- Create a new `Excel_UI.Enum`
+- Set its type by calling its `SetType(typeName)` and giving it the full name of the type you wish to create (i.e. namespace + name)
+- Set its value by calling its `SetValue(value)` method and giving it a string that matches one of the possible values of that enum.
+
+Here's an example in VBA:
+
+```vba
+Dim frequency As New Excel_UI.Enum
+Call frequency.SetType("BH.oM.Acoustic.Frequency")
+Call frequency.SetValue("Hz250")
+```
+
+Same as before, you can also create an Enum through the Server:
+
+```vba
+Dim bhom As New Excel_UI.Server
+Dim frequency As New Excel_UI.Enum
+Set frequency = bhom.CreateEnum("BH.oM.Acoustic.Frequency", "Hz500")
+```
+
+Finally, not that you don't have to create an enum if you just need to assign it as a property of another object. In that case you can just use a string instead:
+
+```vba
+Dim obj As New Excel_UI.Object
+Call obj.SetType("BH.oM.Acoustic.Rasti")
+Call obj.SetProperty("Frequency", "BH.oM.Acoustic.Frequency.Hz125")
+```
+
 ## Getting a BHoM object from a cell
 
 If a spreadsheet already contains BHoM objects, you can access those objects using the `GetObject` method from the BHoM server. 
